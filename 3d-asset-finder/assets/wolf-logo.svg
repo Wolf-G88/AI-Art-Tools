@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="wolfGradient" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0099cc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#006699;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="eyeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff4444;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Wolf head outline -->
+  <path d="M50 15 
+           C35 15 25 25 25 35
+           C25 40 20 45 15 50
+           C15 55 20 60 25 55
+           C25 65 30 75 40 80
+           C45 85 55 85 60 80
+           C70 75 75 65 75 55
+           C80 60 85 55 85 50
+           C80 45 75 40 75 35
+           C75 25 65 15 50 15 Z" 
+        fill="url(#wolfGradient)" 
+        stroke="#00d4ff" 
+        stroke-width="2"/>
+  
+  <!-- Wolf ears -->
+  <path d="M35 20 L30 10 L40 15 Z" fill="url(#wolfGradient)" stroke="#00d4ff" stroke-width="1"/>
+  <path d="M65 20 L70 10 L60 15 Z" fill="url(#wolfGradient)" stroke="#00d4ff" stroke-width="1"/>
+  
+  <!-- Inner ear -->
+  <ellipse cx="33" cy="18" rx="3" ry="2" fill="#ff6b35"/>
+  <ellipse cx="67" cy="18" rx="3" ry="2" fill="#ff6b35"/>
+  
+  <!-- Eyes with glow effect -->
+  <circle cx="40" cy="35" r="4" fill="url(#eyeGlow)">
+    <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="60" cy="35" r="4" fill="url(#eyeGlow)">
+    <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Eye highlights -->
+  <circle cx="41" cy="33" r="1.5" fill="#ffffff" opacity="0.8"/>
+  <circle cx="61" cy="33" r="1.5" fill="#ffffff" opacity="0.8"/>
+  
+  <!-- Nose -->
+  <path d="M50 45 L47 50 L53 50 Z" fill="#1a1a1a"/>
+  
+  <!-- Mouth -->
+  <path d="M45 55 Q50 60 55 55" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Facial markings -->
+  <path d="M30 40 Q35 42 30 45" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M70 40 Q65 42 70 45" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M25 50 Q30 52 25 55" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M75 50 Q70 52 75 55" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.6"/>
+  
+  <!-- Tech elements -->
+  <rect x="20" y="25" width="8" height="2" fill="#00d4ff" opacity="0.7">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="72" y="25" width="8" height="2" fill="#00d4ff" opacity="0.7">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+  </rect>
+  
+  <!-- Geometric accent -->
+  <polygon points="50,75 45,85 55,85" fill="#ff6b35" opacity="0.8"/>
+  
+  <!-- Outer glow effect -->
+  <circle cx="50" cy="50" r="45" fill="none" stroke="#00d4ff" stroke-width="1" opacity="0.3">
+    <animate attributeName="r" values="43;47;43" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

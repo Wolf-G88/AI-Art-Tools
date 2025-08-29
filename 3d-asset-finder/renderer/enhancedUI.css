@@ -1,0 +1,734 @@
+/* Enhanced GUI Elements for Wolf Clan 3D Asset Finder */
+
+/* Glowing Button Effects */
+.btn-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-glow:hover::before {
+    left: 100%;
+}
+
+/* Wolf Clan Logo Animation */
+.logo {
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 15px var(--primary-color));
+}
+
+/* Enhanced Search Input */
+.search-input-enhanced {
+    position: relative;
+}
+
+.search-input-enhanced::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transition: width 0.3s ease;
+}
+
+.search-input-enhanced:focus::after {
+    width: 100%;
+}
+
+/* Floating Action Buttons */
+.fab-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 999;
+}
+
+.fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fab:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 8px 30px rgba(0, 212, 255, 0.6);
+}
+
+.fab.secondary {
+    background: var(--background-light);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+/* Enhanced Asset Cards */
+.asset-card-enhanced {
+    position: relative;
+    overflow: hidden;
+}
+
+.asset-card-enhanced::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, var(--primary-color), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    animation: rotate 4s linear infinite;
+}
+
+.asset-card-enhanced:hover::before {
+    opacity: 0.1;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Holographic Effects */
+.hologram-border {
+    border: 2px solid;
+    border-image: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--primary-color)) 1;
+    position: relative;
+}
+
+.hologram-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--primary-color));
+    z-index: -1;
+    filter: blur(5px);
+    opacity: 0.3;
+}
+
+/* Progress Animations */
+.progress-enhanced {
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-enhanced::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -30%; }
+    100% { left: 100%; }
+}
+
+/* Tooltip System */
+.tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem 1rem;
+    background: var(--background-dark);
+    color: var(--text-primary);
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.tooltip:hover::before {
+    opacity: 1;
+}
+
+/* Status Indicators */
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.status-online { background: var(--success-color); animation: pulse 2s infinite; }
+.status-downloading { background: var(--primary-color); animation: pulse 1s infinite; }
+.status-error { background: var(--error-color); animation: flash 1s infinite; }
+.status-paused { background: var(--warning-color); }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Enhanced Modals */
+.modal-enhanced {
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-enhanced .modal-content {
+    border: 1px solid var(--primary-color);
+    box-shadow: 
+        0 0 50px rgba(0, 212, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Notification System */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    max-width: 350px;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    border-left: 4px solid;
+}
+
+.notification.success {
+    background: linear-gradient(135deg, var(--success-color), #00cc66);
+    border-left-color: var(--success-color);
+}
+
+.notification.error {
+    background: linear-gradient(135deg, var(--error-color), #cc0000);
+    border-left-color: var(--error-color);
+}
+
+.notification.info {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-left-color: var(--primary-color);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-spinner-large {
+    width: 80px;
+    height: 80px;
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 2rem;
+}
+
+.loading-text {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+/* Enhanced Sidebar */
+.downloads-sidebar-enhanced {
+    backdrop-filter: blur(10px);
+    background: rgba(30, 30, 30, 0.95);
+    border-left: 1px solid var(--primary-color);
+}
+
+/* Asset Grid Enhancements */
+.asset-grid-container {
+    position: relative;
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(90deg, transparent 49%, rgba(0, 212, 255, 0.1) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(0, 212, 255, 0.1) 50%, transparent 51%);
+    background-size: 40px 40px;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* Tech-style borders */
+.tech-border {
+    position: relative;
+    border: 1px solid var(--border-color);
+}
+
+.tech-border::before,
+.tech-border::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+}
+
+.tech-border::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.tech-border::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Enhanced Filter Tags */
+.filter-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    background: var(--background-light);
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    margin: 0.25rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-tag:hover {
+    background: var(--primary-color);
+    color: var(--background-dark);
+    transform: scale(1.05);
+}
+
+.filter-tag.active {
+    background: var(--primary-color);
+    color: var(--background-dark);
+}
+
+.filter-tag .remove-btn {
+    margin-left: 0.5rem;
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+/* AI Status Indicator */
+.ai-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--background-light);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.ai-status.connected {
+    border-color: var(--success-color);
+    color: var(--success-color);
+}
+
+.ai-status.error {
+    border-color: var(--error-color);
+    color: var(--error-color);
+}
+
+/* Download Stats Panel */
+.stats-panel {
+    background: var(--background-medium);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Enhanced Asset Thumbnails */
+.asset-thumbnail-3d {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at center, var(--background-light), var(--background-dark));
+}
+
+.thumbnail-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        transparent 30%, 
+        rgba(0, 212, 255, 0.1) 50%, 
+        transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.asset-thumbnail-3d:hover .thumbnail-overlay {
+    opacity: 1;
+}
+
+/* Format Badge Enhancements */
+.format-badge-enhanced {
+    background: linear-gradient(45deg, var(--accent-color), #ff8c42);
+    box-shadow: 0 2px 10px rgba(255, 107, 53, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Search Suggestions */
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--background-medium);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background: var(--background-light);
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-text {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.suggestion-source {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+/* Category Icons */
+.category-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-color);
+    border-radius: 4px;
+    color: var(--background-dark);
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+}
+
+.category-icon.characters { background: #9b59b6; }
+.category-icon.vehicles { background: #e74c3c; }
+.category-icon.buildings { background: #34495e; }
+.category-icon.furniture { background: #f39c12; }
+.category-icon.nature { background: #27ae60; }
+.category-icon.weapons { background: #c0392b; }
+.category-icon.animals { background: #e67e22; }
+.category-icon.electronics { background: #3498db; }
+.category-icon.food { background: #e91e63; }
+
+/* Download Progress Enhancements */
+.download-item-enhanced {
+    position: relative;
+    background: var(--background-light);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.download-item-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: var(--progress, 0%);
+    background: linear-gradient(90deg, 
+        rgba(0, 212, 255, 0.1), 
+        rgba(255, 107, 53, 0.1));
+    transition: width 0.3s ease;
+    pointer-events: none;
+}
+
+/* Source Badges */
+.source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.source-badge.polyhaven { border-color: #ff6b35; color: #ff6b35; }
+.source-badge.sketchfab { border-color: #1caad9; color: #1caad9; }
+.source-badge.free3d { border-color: #00d4ff; color: #00d4ff; }
+.source-badge.turbosquid { border-color: #ff4444; color: #ff4444; }
+.source-badge.blendswap { border-color: #ff8c00; color: #ff8c00; }
+
+/* License Badges */
+.license-badge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.license-badge.cc0 { 
+    background: var(--success-color); 
+    color: var(--background-dark); 
+}
+.license-badge.cc-by { 
+    background: var(--primary-color); 
+    color: var(--background-dark); 
+}
+.license-badge.free { 
+    background: var(--warning-color); 
+    color: var(--background-dark); 
+}
+
+/* Interactive Elements */
+.interactive-element {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-element:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Glass Morphism Effects */
+.glass {
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cyberpunk Grid Background */
+.cyber-grid {
+    background-image: 
+        radial-gradient(circle at 25px 25px, rgba(0, 212, 255, 0.2) 2px, transparent 0),
+        radial-gradient(circle at 75px 75px, rgba(255, 107, 53, 0.2) 2px, transparent 0);
+    background-size: 100px 100px;
+    background-position: 0 0, 50px 50px;
+}
+
+/* Animated Background Elements */
+.background-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Context Menu */
+.context-menu {
+    position: fixed;
+    background: var(--background-medium);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 0;
+    z-index: 1000;
+    min-width: 150px;
+}
+
+.context-menu-item {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.context-menu-item:hover {
+    background: var(--primary-color);
+    color: var(--background-dark);
+}
+
+/* Glow Effects */
+.glow-on-hover {
+    transition: all 0.3s ease;
+}
+
+.glow-on-hover:hover {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    border-color: var(--primary-color);
+}
+
+/* Wolf Clan Branding Elements */
+.wolf-accent {
+    position: relative;
+}
+
+.wolf-accent::before {
+    content: '🐺';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Performance Optimizations */
+.will-change-transform { will-change: transform; }
+.will-change-opacity { will-change: opacity; }
+
+/* Dark Theme Specific Enhancements */
+.enhanced-shadow {
+    box-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.24),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.enhanced-border {
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}

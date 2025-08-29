@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Asset AI Finder - Wolf Clan</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="enhancedUI.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <img src="wolf-king-logo.png" alt="Wolf King Creations" class="logo">
+                <h1>3D Asset AI Finder</h1>
+            </div>
+            <div class="header-right">
+                <div class="ai-status" id="aiStatus">
+                    <div class="status-indicator status-error"></div>
+                    <span>AI: Not Connected</span>
+                </div>
+                <button class="btn btn-secondary btn-glow" id="settingsBtn">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-input-container">
+                        <div class="search-input-enhanced">
+                            <input type="text" id="searchInput" placeholder="Describe the 3D asset you're looking for..." class="search-input">
+                            <div class="search-suggestions" id="searchSuggestions" style="display: none;"></div>
+                        </div>
+                        <button class="btn btn-primary search-btn btn-glow" id="searchBtn">
+                            <i class="fas fa-search"></i> Find Assets
+                        </button>
+                        <button class="btn btn-secondary tooltip" id="voiceSearchBtn" data-tooltip="Voice Search (Coming Soon)">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Filter Controls -->
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>Format:</label>
+                            <select id="formatFilter" multiple class="filter-select">
+                                <option value="fbx">FBX</option>
+                                <option value="obj">OBJ</option>
+                                <option value="blend">Blender</option>
+                                <option value="dae">DAE</option>
+                                <option value="3ds">3DS</option>
+                                <option value="stl">STL</option>
+                                <option value="ply">PLY</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Category:</label>
+                            <select id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="characters">Characters</option>
+                                <option value="vehicles">Vehicles</option>
+                                <option value="buildings">Buildings</option>
+                                <option value="furniture">Furniture</option>
+                                <option value="nature">Nature</option>
+                                <option value="weapons">Weapons</option>
+                                <option value="animals">Animals</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="food">Food</option>
+                                <option value="textures">Textures</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>License:</label>
+                            <select id="licenseFilter">
+                                <option value="">All Licenses</option>
+                                <option value="cc0">CC0 (Public Domain)</option>
+                                <option value="cc-by">CC BY</option>
+                                <option value="cc-by-sa">CC BY-SA</option>
+                                <option value="free">Free for Personal Use</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Search for 3D assets to get started</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI is searching for assets...</p>
+                </div>
+
+                <!-- Results Grid -->
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Asset cards will be populated here -->
+                </div>
+
+                <!-- No Results State -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <p>No assets found matching your criteria</p>
+                    <p class="sub-text">Try adjusting your search terms or filters</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar for Downloads -->
+        <aside class="downloads-sidebar downloads-sidebar-enhanced glass" id="downloadsSidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-download"></i> Downloads</h3>
+                <button class="btn btn-text" id="toggleSidebar">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <!-- Download Stats -->
+            <div class="stats-panel">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="activeDownloadsCount">0</span>
+                        <span class="stat-label">Active</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="queuedDownloadsCount">0</span>
+                        <span class="stat-label">Queued</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalDownloadsCount">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="downloads-list" id="downloadsList">
+                <p class="empty-downloads">No active downloads</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="btn btn-text close-btn" id="closeSettingsBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Download Settings</h3>
+                    <div class="setting-item">
+                        <label for="downloadPath">Download Location:</label>
+                        <div class="path-selector">
+                            <input type="text" id="downloadPath" readonly>
+                            <button class="btn btn-secondary" id="selectFolderBtn">Browse</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label for="maxDownloads">Max Concurrent Downloads:</label>
+                        <input type="number" id="maxDownloads" min="1" max="10" value="3">
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="autoCreateFolders">
+                            Auto-create category folders
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>File Format Preferences</h3>
+                    <div class="format-preferences">
+                        <label><input type="checkbox" value="fbx" class="format-pref"> FBX</label>
+                        <label><input type="checkbox" value="obj" class="format-pref"> OBJ</label>
+                        <label><input type="checkbox" value="blend" class="format-pref"> Blender</label>
+                        <label><input type="checkbox" value="dae" class="format-pref"> DAE</label>
+                        <label><input type="checkbox" value="3ds" class="format-pref"> 3DS</label>
+                        <label><input type="checkbox" value="stl" class="format-pref"> STL</label>
+                        <label><input type="checkbox" value="ply" class="format-pref"> PLY</label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>AI Configuration</h3>
+                    <div class="setting-item">
+                        <label for="aiProvider">AI Provider:</label>
+                        <select id="aiProvider">
+                            <option value="openai">OpenAI GPT</option>
+                            <option value="local">Local AI Model</option>
+                            <option value="anthropic">Claude</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-item" id="apiKeySection">
+                        <label for="apiKey">API Key:</label>
+                        <input type="password" id="apiKey" placeholder="Enter your API key">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asset Preview Modal -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="previewTitle">Asset Preview</h2>
+                <button class="btn btn-text close-btn" id="closePreviewBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-container">
+                    <div class="preview-image">
+                        <img id="previewImage" src="" alt="Asset preview">
+                    </div>
+                    <div class="preview-details">
+                        <h3 id="previewAssetTitle"></h3>
+                        <p id="previewDescription"></p>
+                        <div class="asset-info">
+                            <div class="info-item">
+                                <strong>Format:</strong> <span id="previewFormat"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Size:</strong> <span id="previewSize"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>License:</strong> <span id="previewLicense"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Source:</strong> <span id="previewSource"></span>
+                            </div>
+                        </div>
+                        <div class="preview-actions">
+                            <button class="btn btn-primary" id="downloadPreviewBtn">
+                                <i class="fas fa-download"></i> Download Asset
+                            </button>
+                            <button class="btn btn-secondary" id="viewSourceBtn">
+                                <i class="fas fa-external-link-alt"></i> View Source
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab tooltip" id="refreshBtn" data-tooltip="Refresh Results">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+        <button class="fab secondary tooltip" id="historyBtn" data-tooltip="Download History">
+            <i class="fas fa-history"></i>
+        </button>
+        <button class="fab secondary tooltip" id="favoritesBtn" data-tooltip="Favorites">
+            <i class="fas fa-heart"></i>
+        </button>
+        <button class="fab secondary tooltip" id="helpBtn" data-tooltip="Help & Tips">
+            <i class="fas fa-question"></i>
+        </button>
+    </div>
+
+    <!-- Background Particles -->
+    <div class="background-particles" id="backgroundParticles"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner-large"></div>
+        <div class="loading-text">Processing your request...</div>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu" style="display: none;">
+        <div class="context-menu-item" id="contextDownload">
+            <i class="fas fa-download"></i> Download Asset
+        </div>
+        <div class="context-menu-item" id="contextPreview">
+            <i class="fas fa-eye"></i> Preview Asset
+        </div>
+        <div class="context-menu-item" id="contextFavorite">
+            <i class="fas fa-heart"></i> Add to Favorites
+        </div>
+        <div class="context-menu-item" id="contextCopyLink">
+            <i class="fas fa-link"></i> Copy Link
+        </div>
+        <div class="context-menu-item" id="contextViewSource">
+            <i class="fas fa-external-link-alt"></i> View Source
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+    <script src="enhancedUI.js"></script>
+</body>
+</html>

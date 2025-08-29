@@ -1,0 +1,86 @@
+{
+  "name": "3d-asset-ai-finder",
+  "version": "1.0.0",
+  "description": "AI-powered 3D asset finder and downloader by Wolf Clan",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "package-win": "electron-packager . \"Wolf Clan 3D Asset Finder\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/wolf-king-final.ico",
+    "build-installer": "node build-installer.js",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "3d",
+    "assets",
+    "ai",
+    "downloader",
+    "blender",
+    "fbx",
+    "obj",
+    "wolf-clan"
+  ],
+  "author": "Wolf Clan",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "electron-packager": "^17.1.2",
+    "electron-winstaller": "^5.4.0",
+    "electron-wix-msi": "^5.1.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "axios": "^1.5.0",
+    "cheerio": "^1.0.0-rc.12",
+    "fs-extra": "^11.1.1",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.12.0",
+    "progress-stream": "^2.0.0",
+    "puppeteer": "^21.3.6",
+    "sharp": "^0.32.6",
+    "three": "^0.157.0",
+    "uuid": "^9.0.0"
+  },
+  "build": {
+    "appId": "com.wolfclan.assetfinder",
+    "productName": "Wolf Clan 3D Asset Finder",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "renderer/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/wolf-king-logo.ico",
+      "publisherName": "Wolf King Creations"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "installerIcon": "assets/wolf-king-logo.ico",
+      "uninstallerIcon": "assets/wolf-king-logo.ico",
+      "installerHeaderIcon": "assets/wolf-king-logo.ico",
+      "displayLanguageSelector": true,
+      "license": "LICENSE.txt"
+    }
+  }
+}
